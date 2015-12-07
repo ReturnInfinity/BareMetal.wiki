@@ -14,11 +14,7 @@ For your convenience, there is a build script included for Mac OS X and *nix. To
 ./build_x86-64.sh
 ```
 
-## ARMv8
-
-The operating system is still under heavy development. Unfortunately, it can't be run right now.
-
-# Running BareMetal-kernel
+# Running BareMetal
 
 The easiest way to get started is with QEMU:
 ```
