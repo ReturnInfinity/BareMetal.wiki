@@ -1,13 +1,3 @@
-# BareMetal x86-64 API
-
-Version 1 - November 14, 2016
-
-### Notes
-
-This document details the API calls built into the BareMetal exokernel.
-
-### Contents
-
 1. Output
 	- b\_output
 	- b\_output\_chars
