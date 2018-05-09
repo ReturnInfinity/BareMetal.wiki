@@ -51,12 +51,17 @@ Execution will be stopped where you put the 'jmp $' in the code. Take a look at 
 
 	stepi
 
-Dump some memory
-
-	x 0xXXXXX
+QEMU will now be running the code directly after the `jmp $` you had inserted. After the first `stepi` command is executed you can hit enter to repeat the action and want the CPU step through the assembly code.
 
 
-## Debugging via QEMU monitor
+## Entering the QEMU monitor
+
+QEMU has a built in monitor to allow you to query the state of the VM.
+
+`Escape+2` will switch to the QEMU monitor console and `Escape+1` will switch back to the VM. Enter `quit` on the QEMU monitor console to stop the VM.
+
+
+### Debugging via QEMU monitor
 
 Some useful commands:
 
@@ -71,11 +76,11 @@ Dumping memory:
 Dump 8 bytes in hexadecimal format starting at address 0x100000
 
 
-## Running QEMU via the terminal or SSH
+## GDB instructions
 
-Starting QEMU with the `-curses` option disables QEMU screen output via SDL. This is useful for testing the VM via a shell session. This is the default option for the scripts in this repo.
+Dump some memory
 
-Escape+2 will switch to the QEMU monitor console and Escape+1 will switch back to the VM. Enter `quit` on the QEMU monitor console to stop the VM.
+	x 0xXXXXX
 
 
 ## Capturing QEMU network traffic
