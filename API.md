@@ -1,9 +1,7 @@
 1. Output
 	- b\_output
-	- b\_output\_chars
 2. Input
 	- b\_input
-	- b\_input\_key
 3. SMP
 	- b\_smp\_set
 	- b\_smp\_config
@@ -25,30 +23,6 @@
 
 
 ### b\_output
-
-Output text to the screen or via serial. The string must be null-terminated - also known as ASCIIZ.
-
-Assembly Registers:
-
-	 IN:	RSI = message location (zero-terminated string)
-	OUT:	All registers preserved
-
-Assembly Example:
-
-	mov rsi, Message
-	call b_output
-	...
-	Message: db 'This is a test', 0
-
-C Example:
-
-	char Message[] = "This is a test";
-	b_output(Message);
-
-	b_output("This is a another test");
-
-
-### b\_output\_chars
 
 Output a number of characters to the screen or via serial.
 
@@ -78,31 +52,6 @@ C Example:
 
 
 ### b\_input
-
-Accept a number of keys from the keyboard or via serial. The resulting string will automatically be null-terminated.
-
-Assembly Registers:
-
-	 IN:	RDI = location where string will be stored
-			RCX = number of characters to accept
-	OUT:	RCX = length of string that were input (NULL not counted)
-			All other registers preserved
-
-Assembly Example:
-
-	mov rdi, Input
-	mov rcx, 20
-	call b_input
-	...
-	Input: db 0 times 21
-
-C Example:
-
-	char Input[21];
-	b_input(Input, 20);
-
-
-### b\_input\_key
 
 Scans for input from keyboard or serial.
 
